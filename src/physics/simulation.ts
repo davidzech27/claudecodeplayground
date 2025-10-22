@@ -1,4 +1,4 @@
-import { Node, Edge, SimulationConfig } from '../types';
+import type { Node, Edge, SimulationConfig } from '../types';
 import { Quadtree, Quad } from './quadtree';
 
 export class PhysicsSimulation {

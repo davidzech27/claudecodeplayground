@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Node, Edge, SimulationConfig, SimulationStats } from '../types';
+import type { Node, Edge, SimulationConfig, SimulationStats } from '../types';
 import { WebGLPhysics } from '../webgl/webglPhysics';
 import {
   renderVertexShader,

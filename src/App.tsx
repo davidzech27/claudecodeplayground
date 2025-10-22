@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Node, Edge, SimulationConfig } from './types';
+import type { Node, Edge, SimulationConfig } from './types';
 import { DEFAULT_CONFIG, generateClusteredGraph } from './utils';
 import { D3ForceGraph } from './components/D3ForceGraph';
 import { CustomBarnesHutGraph } from './components/CustomBarnesHutGraph';

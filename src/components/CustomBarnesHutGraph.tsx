@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Node, Edge, SimulationConfig, SimulationStats } from '../types';
+import type { Node, Edge, SimulationConfig, SimulationStats } from '../types';
 import { PhysicsSimulation } from '../physics/simulation';
 
 interface CustomBarnesHutGraphProps {
@@ -57,7 +57,6 @@ export const CustomBarnesHutGraph: React.FC<CustomBarnesHutGraphProps> = ({
 
     const animate = () => {
       const currentTime = performance.now();
-      const deltaTime = currentTime - lastTime;
       lastTime = currentTime;
 
       // Run physics simulation

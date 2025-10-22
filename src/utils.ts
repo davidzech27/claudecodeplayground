@@ -1,4 +1,4 @@
-import { Node, Edge, SimulationConfig } from './types';
+import type { Node, Edge, SimulationConfig } from './types';
 
 export const DEFAULT_CONFIG: SimulationConfig = {
   repulsionStrength: 1000,

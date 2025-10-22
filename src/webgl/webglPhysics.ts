@@ -1,4 +1,4 @@
-import { Node, Edge, SimulationConfig } from '../types';
+import type { Node, Edge, SimulationConfig } from '../types';
 import {
   forceComputeVertexShader,
   forceComputeFragmentShader,
@@ -7,7 +7,8 @@ import {
 export class WebGLPhysics {
   private gl: WebGL2RenderingContext;
   private nodes: Node[];
-  private edges: Edge[];
+  // @ts-expect-error - Reserved for future attraction force implementation
+  private _edges: Edge[];
   private config: SimulationConfig;
   private width: number;
   private height: number;
@@ -38,7 +39,7 @@ export class WebGLPhysics {
   ) {
     this.gl = gl;
     this.nodes = nodes;
-    this.edges = edges;
+    this._edges = edges;
     this.config = config;
     this.width = width;
     this.height = height;
@@ -48,8 +49,6 @@ export class WebGLPhysics {
   }
 
   private initialize(): void {
-    const gl = this.gl;
-
     // Create compute shader program
     this.computeProgram = this.createProgram(
       forceComputeVertexShader,

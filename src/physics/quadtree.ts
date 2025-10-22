@@ -1,15 +1,20 @@
-import { Node } from '../types';
+import type { Node } from '../types';
 
 /**
  * Represents a rectangular region in 2D space
  */
 export class Quad {
-  constructor(
-    public x: number,
-    public y: number,
-    public width: number,
-    public height: number
-  ) {}
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+
+  constructor(x: number, y: number, width: number, height: number) {
+    this.x = x;
+    this.y = y;
+    this.width = width;
+    this.height = height;
+  }
 
   contains(node: Node): boolean {
     return (
@@ -26,20 +31,24 @@ export class Quad {
  */
 export class QuadNode {
   // Center of mass
-  public centerX: number = 0;
-  public centerY: number = 0;
-  public totalMass: number = 0;
+  centerX: number = 0;
+  centerY: number = 0;
+  totalMass: number = 0;
 
   // Children quadrants (NW, NE, SW, SE)
-  public nw: QuadNode | null = null;
-  public ne: QuadNode | null = null;
-  public sw: QuadNode | null = null;
-  public se: QuadNode | null = null;
+  nw: QuadNode | null = null;
+  ne: QuadNode | null = null;
+  sw: QuadNode | null = null;
+  se: QuadNode | null = null;
 
   // If this is a leaf node, it contains one body
-  public body: Node | null = null;
+  body: Node | null = null;
 
-  constructor(public boundary: Quad) {}
+  boundary: Quad;
+
+  constructor(boundary: Quad) {
+    this.boundary = boundary;
+  }
 
   /**
    * Check if this is a leaf node (has no children)

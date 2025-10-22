@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3-force';
 import { select } from 'd3-selection';
 import { drag as d3Drag } from 'd3-drag';
-import { Node, Edge, SimulationConfig, SimulationStats } from '../types';
+import type { Node, Edge, SimulationConfig, SimulationStats } from '../types';
 
 interface D3ForceGraphProps {
   nodes: Node[];
